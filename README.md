@@ -1,0 +1,62 @@
+# Trading App
+
+A Flutter trading dashboard demo with API-loaded stock data, a simulated live price feed, persistent watchlists and holdings, and market buy/sell orders.
+
+## Features
+
+- **Market overview:** Loads the available stocks from the Beeceptor endpoint and displays live price, price change, and percentage change.
+- **Simulated live feed:** Starts from each stock's API-provided LTP and emits price ticks every 500 ms. This is mock data and does not place real trades.
+- **Watchlists:** Create, rename, and delete watchlists; add stocks from the available stock picker; reorder or remove stocks.
+- **Trading ticket:** Open a Buy/Sell ticket for a stock, see the changing LTP, enter a whole-number quantity, and submit against the in-memory wallet and holdings.
+- **Holdings:** View quantities, average cost, current value, and live P&L. Sort by P&L, symbol, or value.
+- **Order history:** View simulated orders and their execution prices.
+- **Local persistence:** Watchlists, holdings, wallet balance, and order history are saved in typed Hive boxes and restored on startup.
+
+## Stock data
+
+The app requests stock data from:
+
+```text
+https://stock.free.beeceptor.com/live_stock
+```
+
+The response is parsed by `StockRepository` into `Stock` models. When the request fails or returns an invalid response, the app uses the sample stocks in `lib/data/mock_market_data.dart` and displays a fallback notice. Android internet access is declared in the app manifest.
+
+After loading, `MockMarketFeed` simulates price changes using the API's `ltp` and `previous_close` as its starting values. The feed is shared by market rows, watchlists, holdings, and the order ticket.
+
+## Architecture
+
+```text
+lib/
+├── core/                  # Theme, colors, and formatting helpers
+├── data/                  # Fallback stock data and stock API repository
+├── features/              # Market, watchlist, trading, holdings, and shared UI
+├── models/                # Stock, holding, order, and watchlist models
+├── providers/              # Market, watchlist, holdings, and order Cubits
+├── services/               # Simulated market feed and local storage
+└── main.dart               # App setup and Cubit providers
+```
+
+State is managed with `flutter_bloc`. `MarketProvider` owns the stock list and quotes; `WatchlistProvider`, `HoldingsProvider`, and `OrderProvider` own their respective app state. `StorageService` initializes Hive, registers adapters for the persisted models, and stores watchlists, holdings, orders, and wallet settings in separate boxes.
+
+## Run locally
+
+Install the Flutter SDK, then run:
+
+```sh
+flutter pub get
+flutter run
+```
+
+To run static analysis and widget tests:
+
+```sh
+flutter analyze
+flutter test
+```
+
+## Dependencies
+
+- `flutter_bloc` for Cubit state management
+- `http` for the stock API request
+- `hive_flutter` for typed local persistence
