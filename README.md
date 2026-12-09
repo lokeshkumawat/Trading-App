@@ -2,6 +2,10 @@
 
 A Flutter trading dashboard demo with API-loaded stock data, a simulated live price feed, persistent watchlists and holdings, and market buy/sell orders.
 
+**Preview APP:
+**
+https://github.com/user-attachments/assets/973cea10-6027-4f6a-8508-09fdb0050a15
+
 ## Features
 
 - **Market overview:** Loads the available stocks from the Beeceptor endpoint and displays live price, price change, and percentage change.
