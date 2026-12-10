@@ -35,7 +35,7 @@ Images:
 The app requests stock data from:
 
 ```text
-https://stock.free.beeceptor.com/live_stock
+https://stock.xxxxxx.com/live_stock
 ```
 
 The response is parsed by `StockRepository` into `Stock` models. When the request fails or returns an invalid response, the app uses the sample stocks in `lib/data/mock_market_data.dart` and displays a fallback notice. Android internet access is declared in the app manifest.
