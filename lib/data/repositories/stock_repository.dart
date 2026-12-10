@@ -9,7 +9,7 @@ class StockRepository {
   StockRepository({http.Client? client}) : _client = client ?? http.Client();
 
   static final _endpoint = Uri.parse(
-    'https://stock.free.beeceptor.com/live_stock',
+    'https://stock.xxxxxxxxxx.com/live_stock',
   );
   final http.Client _client;
 
